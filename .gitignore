@@ -1,0 +1,23 @@
+# Virtual environment
+aerotwin_env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment files
+.env
+.env.*
+
+# VS Code
+.vscode/
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
