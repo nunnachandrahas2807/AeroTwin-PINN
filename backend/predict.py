@@ -25,7 +25,9 @@ temperature_offset = checkpoint["temperature_offset"]
 temperature_scale = checkpoint["temperature_scale"]
 
 
+# Predict temperature at one location
 def predict_temperature(x, y, z, time_s):
+
     inputs = torch.tensor(
         [[x, y, z, time_s]],
         dtype=torch.float32
@@ -42,6 +44,33 @@ def predict_temperature(x, y, z, time_s):
     return temperature_K
 
 
+# Predict temperatures at multiple locations
+def predict_temperature_batch(points):
+
+    points = np.asarray(points, dtype=np.float32)
+
+    if points.ndim != 2 or points.shape[1] != 4:
+        raise ValueError(
+            "Points must have four columns: x, y, z, time_s"
+        )
+
+    inputs = torch.tensor(
+        points,
+        dtype=torch.float32
+    ).to(device)
+
+    with torch.no_grad():
+        predictions = model(inputs).squeeze(-1).cpu().numpy()
+
+    temperatures = (
+        predictions * temperature_scale
+        + temperature_offset
+    )
+
+    return temperatures
+
+
+# Test predictions
 if __name__ == "__main__":
 
     print("================================")
@@ -71,4 +100,30 @@ if __name__ == "__main__":
             f"Predicted Temperature: {temperature:.2f} K"
         )
 
-    print("\nPrediction completed successfully!")
+    print("\nSingle-point prediction completed!")
+
+    # Batch prediction test
+    batch_points = np.array([
+        [0.5, 0.5, 0.5, 0.0],
+        [0.5, 0.5, 0.5, 2.0],
+        [0.5, 0.5, 0.5, 5.0],
+        [0.3, 0.4, 0.6, 3.0]
+    ], dtype=np.float32)
+
+    batch_temperatures = predict_temperature_batch(
+        batch_points
+    )
+
+    print("\nBATCH PREDICTION RESULTS")
+
+    for point, temperature in zip(
+        batch_points,
+        batch_temperatures
+    ):
+        print(
+            f"Coordinates: {point[:3]} | "
+            f"Time: {point[3]} seconds | "
+            f"Temperature: {temperature:.2f} K"
+        )
+
+    print("\nAll predictions completed successfully!")
