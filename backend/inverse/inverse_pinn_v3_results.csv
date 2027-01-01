@@ -1,0 +1,2 @@
+total_sensors,training_sensors,testing_sensors,train_fraction,random_seed,estimated_alpha,reference_alpha,absolute_alpha_error,relative_alpha_error_percent,training_MAE_K,training_RMSE_K,testing_MAE_K,testing_RMSE_K
+300,240,60,0.8,42,0.0019991210825969635,0.002,8.789174030365138e-07,0.04394587015182569,1.5538430790143283,1.9399644292623448,1.618652211208817,2.0351270493338434

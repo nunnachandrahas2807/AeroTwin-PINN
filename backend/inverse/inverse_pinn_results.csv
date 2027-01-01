@@ -1,0 +1,2 @@
+estimated_alpha,reference_alpha,absolute_alpha_error,relative_alpha_error_percent,sensor_mae_K,sensor_rmse_K,sensor_count,collocation_count,epochs
+0.001105120638385415,0.002,0.000894879361614585,44.743968080729246,98.22100067138672,118.15274810791016,300,10000,200
